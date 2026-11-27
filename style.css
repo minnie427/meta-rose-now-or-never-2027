@@ -54,12 +54,17 @@ a.media-download:hover svg {stroke-width:2.5}
 .reading details,.pv-reference,.site-references {margin:1.1rem 0}
 details summary {cursor:pointer;width:fit-content;margin-inline:auto}
 details figure,.reference-pair,.site-references>p {margin-top:1rem}
-.dossier {padding-top:1.2rem}
 .source-links {display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.3rem;margin-top:1rem;font-size:.875rem}
 .gallery-heading {font-size:clamp(1.45rem,2.8vw,2.15rem);font-weight:600;line-height:1.16;letter-spacing:-.045em;margin-bottom:1.35rem}
 .project-site + .project-site {margin-top:clamp(2.7rem,6vw,5rem)}
 .pavilion-in-progress a {display:inline-block;margin-top:.45rem;font-size:.9rem}
-.archive-title {margin-top:clamp(3rem,7vw,6rem);padding-top:1.4rem;border-top:1px solid var(--line)}
+.gallery-divider {margin-top:clamp(3rem,7vw,6rem);padding-top:1.4rem;border-top:1px solid var(--line)}
+
+.visual-dossier .dossier-open {display:block;width:min(100%,16rem);margin-inline:auto}
+.dossier-open span,.dossier-download {display:inline-flex;min-height:44px;align-items:center;justify-content:center}
+.dossier-open span {text-decoration:underline;text-underline-offset:.23em}
+.dossier-download {border:1px solid var(--pink);border-radius:2px;padding:0 1.35rem;text-decoration:none}
+.dossier-download:hover {color:var(--pink)}
 .footer-inner {border-top:1px solid var(--line);margin-top:2rem;padding:1.2rem 0 2.5rem;font-size:.875rem}
 @media(max-width:640px){:root{--page-pad:18px}.chapter-inner{column-gap:1rem}.mast address{gap:.2rem .9rem}.rose-pair figcaption{padding:0 0 2.2rem}.rose-pair .media-download{top:auto;bottom:0}}
 @media(max-width:360px){:root{--page-pad:16px}}
