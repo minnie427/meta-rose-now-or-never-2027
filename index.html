@@ -8,11 +8,11 @@
   <meta name="description" content="The Meta Rose Project 27: After 1 Billion Years is Minnie Park’s proposal for Now or Never 2027. Explore two proposed Melbourne Town Hall cubes, a street-facing glass pavilion and the rose-touch prototypes.">
   <title>The Meta Rose Project 27: After 1 Billion Years · Minnie Park · Now or Never 2027</title>
   <link rel="icon" type="image/png" href="media/site/icon.png">
-  <link rel="stylesheet" href="style.css?v=e5e0f185977a">
+  <link rel="stylesheet" href="style.css?v=dbd52cff163a">
   <link rel="stylesheet" href="pavilion.css?v=54737904c395">
-  <script defer src="app.js?v=32a68e9ddf24"></script>
-  <script defer src="projection-study.js?v=75d81be47717"></script>
-  <script defer src="viewer.js?v=d5e82f97ef37"></script>
+  <script defer src="app.js?v=064bd81c83a5"></script>
+  <script defer src="projection-study.js?v=91803a6e9e1f"></script>
+  <script defer src="viewer.js?v=565173b018aa"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to project</a>
@@ -84,7 +84,7 @@
     </figure>
   </div>
   <div class="reading essay"><h3>From the pavilion to the cubes</h3>
-    <p>Visitors can begin at either site. At Town Hall, small windows track the roses, pairing photographs with numeric codes. In the pavilion, each rose carries its own specimen number. A visitor can choose to capture a still of the projection and scan a QR code to save it to their phone. Sharing that still with its specimen number on the cubes is a separate choice. Visitors who share can return to Town Hall to find it. The windows are scheduled to refresh every ten minutes.</p>
+    <p>Visitors can begin at either site. At Town Hall, small windows track the roses, pairing photographs with numeric codes. In the pavilion, each rose carries its own specimen number. A visitor can choose to capture a still of the projection and scan a QR code to save it to their phone. Sharing that still with its specimen number on the cubes is a separate choice. Visitors who choose to share can look for their specimen number at Town Hall. With live playback, the tracking windows refresh every ten minutes. If the cubes play video files, shared stills appear in the daily video update.</p>
     <h3>The AR self-portraits</h3>
     <p>One augmented reality (AR) spot is proposed beside each cube. Signage would direct visitors to the pavilion and provide a QR code to open the portrait in their phone’s browser. Visitors see their own body with that cube’s rose in place of their face. Moving between the two portraits, they can see themselves as the rose that survived and as the image technology preserved. A planned demonstration video would show both portraits to visitors who prefer to keep their camera off.</p>
     <p>The pink rose began as Park’s self-portrait. Soft petals and sharp thorns on one stem gave form to feelings that coexist within one person. When a visitor’s face becomes the flower, the question passes to them. ‘If this is what the rose might become, what am I becoming now?’</p>
@@ -124,7 +124,7 @@
     </div>
     <div data-pv-stage="orbit">
       <div class="pv-orbit-frame">
-        <canvas id="pavilion-model" data-archive-image="media/pavilion/pavilion-capture-screen.png" data-mutant-finish="media/site/cubes/revision/mutant-base.webp" data-image="media/pavilion/pink-rose-corolla.webp" tabindex="0" aria-label="Rotatable pavilion model with two rose beds, a standing game console and screens on the interior end wall and ceiling." aria-describedby="pavilion-keyboard"></canvas>
+        <canvas id="pavilion-model" data-archive-image="media/pavilion/pavilion-capture-screen.png" data-mutant-finish="media/site/cubes/revision/mutant-base.webp" data-image="media/pavilion/pink-rose-corolla.webp" tabindex="0" aria-label="Rotatable model of the base installation. A metal Rose Mutant stands on each side of the aisle beside fresh pink roses. Behind the standing game console, the rose image is projected onto the interior end wall." aria-describedby="pavilion-keyboard"></canvas>
         <div class="pv-pin-layer" data-pv-orbit-pins role="group" aria-label="3D model details"></div>
       </div>
     </div>
@@ -153,12 +153,12 @@
       </details>
       <details class="pv-model-notes" data-pv-notes="plan" hidden>
         <summary>Floor plan key</summary>
-        <p class="pv-key">R · Fresh rose pair at each circle &nbsp; M · Rose Mutant (spiked outline) &nbsp; D · Game console with capture CRT above (footprints mark the player’s position) &nbsp; S1–S4 · Corner speakers &nbsp; E · Full-wall exterior display</p>
+        <p class="pv-key">R · Fresh rose pair at each circle &nbsp; M · Rose Mutant (spiked outline) &nbsp; D · Game console with capture CRT above (footprints mark the player’s position) &nbsp; S1–S4 · Corner speakers &nbsp; The solid end wall receives the projection. E · Exterior display, visible when that option is selected.</p>
       </details>
     </div>
     <div class="reading pv-description">
       <p>Along the glass, pink roses rise in two tiers, one flower directly above the next at each planting position. Each has its own specimen number and a lead running to the ceiling. Below, fine roots curl around wires and circuit boards in dark soil.</p>
-      <p>Across a clear divider, the Rose Mutant takes root in cracked, salt-crusted earth. Its thick, knotted tubers press against the glass at the same height as the fine roots of the fresh roses.</p>
+      <p>A metal Rose Mutant stands on each side of the aisle. Each grows from cracked, salt-crusted earth beside the fresh roses. Through the glass, its thick, knotted tubers meet the fine roots across a clear divider. Both sculptures are part of the base installation.</p>
     </div>
     <div class="pv-detail-links" data-pv-detail-links role="group" aria-label="Installation details" hidden></div>
     <section class="pv-detail" id="pavilion-detail" data-pv-detail hidden aria-labelledby="pavilion-detail-title">
@@ -169,34 +169,42 @@
 <div class="pv-screen-controls">
   <label>View<select data-screen-view><option value="inside">From the entrance</option><option value="street">From the street</option></select></label>
   <label>Light<select data-screen-light><option value="day">Daylight</option><option value="dark">After dark</option></select></label>
-  <label>Installation<select data-screen-arrangement><option value="screen">With ceiling screen</option><option value="projection">With ceiling projection</option><option value="wall-only">Wall screen only</option></select></label>
+  <label>Installation<select data-screen-arrangement>
+    <option value="wall-only">Base · indoor end-wall projection</option>
+    <optgroup label="Options · subject to site and equipment">
+      <option value="exterior">Add a street-facing display</option>
+      <option value="floor">Add floor projection</option>
+      <option value="projection">Add floor and ceiling projection</option>
+      <option value="screen">Add a ceiling screen and floor projection</option>
+    </optgroup>
+  </select></label>
 </div>
 <div class="reading pv-screen-copy">
-  <p data-screen-summary aria-live="polite">The wall screen and proposed ceiling screen carry the rose image in daylight. After dark, the image also runs along the floor between the beds.</p>
+  <p data-screen-summary aria-live="polite">In the base installation, a projector carries the touch-responsive image onto the solid interior end wall behind the console.</p>
   <details>
-    <summary>End wall and street-facing screen</summary>
-    <p>A direct-view screen fills the inside of the solid end wall. The console partly obscures its centre from the entrance, so important changes also appear above and beside it. On the reverse, the street-facing screen can carry the live rose visuals or a view into Meta Rose Land. Each face can be dimmed independently.</p>
+    <summary>Base projection and optional street-facing display</summary>
+    <p>The base installation projects onto the solid interior end wall, leaving the long glass sides clear. The console partly obscures the centre from the entrance, so important changes also appear above and beside it. If the site and festival equipment support it, a separate display could fill the street-facing side of this wall with live rose visuals or a view into Meta Rose Land. Its brightness would be set for the street.</p>
   </details>
   <details>
     <summary>Ceiling and floor options</summary>
-    <p>An overhead screen is preferred if the pavilion can support it. The model shows a 2.25 × 1.41 m panel above the aisle. Its final size depends on the approved overhead mounting system, load capacity, headroom and the routes of the sensor cables.</p>
-    <p>When ambient light allows, a projector carries the same image along the floor. The proposed strip is about 5.81 × 1.35 m, with the beds and console masked out. If an overhead screen cannot be installed, a second projector could light the central ceiling panel after dark. If neither extension is practical, the end-wall screen carries the interaction on its own.</p>
+    <p>A ceiling screen is an option if the venue can provide suitable equipment and support its weight. The model shows a 2.25 × 1.41 m panel above the aisle. Its final size depends on the approved overhead mounting system, load capacity, headroom and the routes of the sensor cables.</p>
+    <p>With an additional projector and sufficiently low ambient light, the same image could run along the floor. The proposed strip is about 5.81 × 1.35 m, with the beds and console masked out. If an overhead screen cannot be installed, a second projector could light the central ceiling panel after dark. The indoor end-wall projection can carry the full interaction on its own.</p>
   </details>
   <details data-screen-positions>
-    <summary>Projector positions and shadows</summary>
+    <summary>Optional floor and ceiling projection · lens positions and shadows</summary>
     <figure class="pv-screen-section">
       <svg data-screen-section viewBox="0 0 440 274" role="img" aria-label="Cross-section through the middle of the reference pavilion. The floor lens points down from the far rose bed. An alternative ceiling lens sends light upwards from the opposite side above a standing visitor."></svg>
       <figcaption>Cross-section midway along the aisle. The dashed beam shows the ceiling projection alternative.</figcaption>
     </figure>
-    <p><strong>Floor lens.</strong> At 2.90 m from the entrance, the proposed lens sits 1.94 m across from the near glass and 2.12 m above the floor. A visitor standing in the light casts a shadow towards the opposite bed.</p>
+    <p><strong>Optional floor lens.</strong> At 2.90 m from the entrance, the proposed lens sits 1.94 m across from the near glass and 2.12 m above the floor. A visitor standing in the light casts a shadow towards the opposite bed.</p>
     <p><strong>Optional ceiling lens.</strong> At the same distance from the entrance, its centre is 0.32 m from the near glass and 1.83 m high. The 0.79 m upward throw lights the central 2.25 × 1.41 m panel. The beam passes above a 1.75 m visitor standing upright. Raised hands, taller visitors, rose stems and hanging leads can still cross it.</p>
     <p>The calculation uses the 2026 reference interior of 5.808 × 2.188 × 2.620 m and a 16:10 short-throw lens. The floor throw ratio is approximately 2.12 ÷ 5.81 = 0.365. The ceiling alternative requires 0.79 ÷ 2.25 = 0.351. The FP-Z6000 is an optical reference. Its casing, brackets, ventilation, clearance from visitors and clear paths through the installation need a site check. These dimensions describe the reference layout.</p>
     <div class="source-links"><a href="https://optics.fujifilm.com/projector/en/spec/manual/fp-z6000/technical_notes/projection_distance/">Throw-distance tables</a><a href="https://optics.fujifilm.com/projector/en/spec/manual/fp-z6000/installation/installation_overview/">Installation clearances</a></div>
   </details>
   <details>
     <summary>Daylight and glass reflections</summary>
-    <p>In bright daylight, reflections of the sky and street may cover the reaching hand and rose when seen through the glass. After dark, the screens may appear again in the opposite pane. Compare the same touch from the pavement and the angle of an approaching tram, with the street-facing display switched on.</p>
-    <p>Measure ambient light on the floor and ceiling with the projectors off. Then check the brightest and darkest parts of the actual image from inside and through the glass at midday, dusk and after dark. Use the result to set each screen’s brightness and decide when the floor projection can run.</p>
+    <p>In bright daylight, reflections of the sky and street may cover the reaching hand and rose, and ambient light may wash out the end-wall projection. Compare the same touch from the pavement and the angle of an approaching tram. If an exterior display is available, repeat the test with it on and off to check for reflections in the opposite pane.</p>
+    <p>For the base installation, measure light on the end wall with the projector off, then check contrast using the actual artwork at midday, dusk and after dark. Use the results to choose the projector, position and light control. Test the floor and ceiling in the same conditions before adding either extension.</p>
     <div class="source-links"><a href="https://www.avixa.org/resources/standards/image-system-contrast-ratio">Image contrast in use</a><a href="https://www.pilkington.com/en/global/commercial-applications/glass-applications/shopfront">Reflections in display glazing</a></div>
   </details>
 </div>
@@ -205,11 +213,11 @@
       <button class="pv-detail-back" type="button" data-pv-close-detail>Back to overview ↑</button>
     </section>
   </div>
-  <p class="reading pv-layout-note">The proposal calls for a wall of fresh pink roses and a separate bed for the metal Rose Mutant. This layout study tests the two plantings side by side along both glazed sides of an aisle. The site, footprint and accessible circulation would be agreed with the festival and venue teams.</p>
+  <p class="reading pv-layout-note">The base layout brings both metal sculptures, the fresh rose beds and the indoor end-wall projection into one space. The festival and venue teams can adapt the arrangement to the site and accessible circulation. A street-facing display and extensions onto the ceiling or floor depend on site conditions and equipment support.</p>
   <section class="pv-playing" aria-labelledby="pv-playing-title">
     <div class="reading"><h3 id="pv-playing-title">Playing the roses</h3>
-    <p>A visitor touches a numbered bloom. A second visitor touches the metal Rose Mutant or its blunted thorn. Each touch changes the projection and sends a distinct sound through the four corner speakers. Held together, the touches form an abstract composition. Through the glass, a passer-by can see both the reaching hands and the change they bring about. The visitors become part of the artwork, completing it through their embodied participation.</p>
-    <p>At the desktop, visitors enter Meta Rose Land, find the rose they felt closest to by its specimen number and write about the feelings or experiences it brought to mind. A deliberate capture gesture saves a still of the projection. The small monitor above the desktop shows the still, its specimen number and a QR code for personal download. Visitors who choose to share it can look for that number in the tracking windows at Town Hall.</p>
+    <p>A visitor touches a numbered bloom. A second visitor touches one of the metal Rose Mutants or its blunted thorn. Each touch changes the projection and sends a distinct sound through the four corner speakers. Held together, the touches form an abstract composition. Through the glass, a passer-by can see both the reaching hands and the change they bring about. The visitors become part of the artwork, completing it through their embodied participation.</p>
+    <p>At the desktop, visitors enter Meta Rose Land, find the rose they felt closest to by its specimen number and write about the feelings or experiences it brought to mind. A deliberate capture gesture saves a still of the projection. The small monitor above the desktop shows the still, its specimen number and a QR code for personal download. Visitors who choose to share it can look for that number in the tracking windows at Town Hall. With live playback, shared stills refresh every ten minutes. The fallback uses daily video updates.</p>
     </div>
   </section>
   <div class="reading essay"><h3>Visiting the pavilion</h3>
@@ -294,12 +302,12 @@
   </section>
   <div class="reading essay">
     <details><summary>From touch to sound and image</summary>
-      <p>In the proposed installation, capacitive sensors connected to Arduino microcontrollers detect touch on each fresh rose, the metal Rose Mutant and its separately wired thorn. TouchDesigner generates the projection and sends messages over OSC to SuperCollider, which synthesises the sound in real time. Simultaneous touches layer their responses. The team would recalibrate the sensors each day and after replacing a flower.</p>
+      <p>In the proposed installation, capacitive sensors connected to Arduino microcontrollers detect touch on each fresh rose, both metal Rose Mutants and their separately wired thorns. TouchDesigner generates the projection and sends messages over OSC to SuperCollider, which synthesises the sound in real time. Simultaneous touches layer their responses. The team would recalibrate the sensors each day and after replacing a flower.</p>
       <p>Each physical specimen has a number that follows it into the Unreal Engine landscape and the image archive. At Town Hall, a separate browser-based AR system uses MediaPipe face tracking to place a three-dimensional rose over a visitor’s face.</p>
     </details>
     <details><summary>Capture, consent and cube playback</summary>
-      <p>Only the deliberate capture gesture saves a still. The proposed Supabase archive stores the projection image and its specimen number for QR download. The still contains no identifying image of the visitor. Each visitor chooses separately which stills to share on the Town Hall cubes. With the proposed laptop playback, the tracking windows refresh every ten minutes. During an outage, new captures queue on site and the cubes continue playing locally.</p>
-      <p>Two concealed laptops would run the pavilion interactions and cube visuals. Park would use a third, portable laptop for remote monitoring and control, with access shared by the technical assistant. Hourly backup videos would cover unstable output. If the cube equipment cannot accept the project laptop, festival technicians would play video files updated daily. Park and the festival technicians would test connectivity, playback and backups together.</p>
+      <p>Only the deliberate capture gesture saves a still. The proposed Supabase archive stores the projection image and its specimen number for QR download. The still contains no identifying image of the visitor. Each visitor chooses separately which stills to share on the Town Hall cubes. With live playback, shared stills refresh every ten minutes. The fallback uses daily video updates. During an outage, new captures queue on site and the cubes continue playing locally.</p>
+      <p>Two concealed laptops would run the pavilion interactions and cube visuals. Park would use a third, portable laptop for remote monitoring and control, with access shared by the technical assistant. Hourly backup videos would cover unstable output. Festival technicians would operate the video fallback if the cube equipment cannot accept the project laptop. Park and the festival technicians would test connectivity, playback and backups together.</p>
     </details>
     <details><summary>Earlier work</summary>
       <p><i>Meta Rose: Origin</i> (2024) brought rose-touch audiovisual responses into an Unreal Engine game. <i>Quantum Faces</i> (2023) presented four AR facial sculptures. <i>Meta Rose: The Funeral</i> (Seoul and Melbourne Fringe, 2026) captured 429 stills, which visitors could access by phone. In <i>Meta Kibun</i> (RMIT Honours, 2025), Park studied how touching living roses shaped the audience’s experience. Her large-screen work includes the 2025 PayPal Melbourne Fashion Festival runway visuals.</p>
@@ -310,7 +318,7 @@
       <p><strong>February · Visuals, team and sites</strong><br>Develop the cube images and rose interactions in TouchDesigner. Following selection, appoint the team and confirm layouts, cube specifications, power, connectivity, accessibility, budget, permits and insurance.</p>
       <p><strong>March · Virtual world and materials</strong><br>Build Meta Rose Land in Unreal Engine and begin developing the AR portraits and QR downloads. Test touch responses on fresh and metal roses, and assess the Rose Mutant’s materials and safety.</p>
       <p><strong>April to early May · Sound and playback</strong><br>Compose the score and edit the rose interviews. Test flower care, replacement, cube playback and backup options. Deliver publicity materials.</p>
-      <p><strong>May and June · Fabrication and integration</strong><br>Fabricate modular Rose Mutant components and sensors. Secure the flower supply and confirm construction of the rose wall and soil beds. Complete the digital systems, capture archive, backup videos, sound mix and mastering.</p>
+      <p><strong>May and June · Fabrication and integration</strong><br>Fabricate the two metal Rose Mutants and integrate their sensors. Secure the flower supply and confirm construction of the rose wall and soil beds. Complete the digital systems, capture archive, backup videos, sound mix and mastering.</p>
       <p><strong>July · Integration tests</strong><br>Test simultaneous touch, AR, capture, consent-based sharing, ten-minute cube updates, fallback modes and automated after-hours playback. Finalise the bilingual guides, AR demonstration video, risk assessment and transport arrangements.</p>
       <p><strong>August · Presentation</strong><br>Begin on-site assembly and testing at least two weeks before the festival. Install the roses, brief staff, present and document the ten-day exhibition, then deinstall.</p>
     </details>
@@ -326,7 +334,7 @@
   <h3 class="gallery-heading">Three images selected for the application</h3>
   <div class="selected-images">
     <figure>
-      <img src="materials/minnie-park-melbourne-runway.jpg" width="5403" height="3602" loading="lazy" alt="Luminous roses and tracking lines fill the screen behind two models on the Melbourne runway, with the audience seated on either side.">
+      <img src="media/art/runway-preview.webp" width="1680" height="1120" loading="lazy" decoding="async" alt="Luminous roses and tracking lines fill the screen behind two models on the Melbourne runway, with the audience seated on either side.">
       <figcaption><h4>PayPal Melbourne Fashion Festival</h4>
         <p>Premium Runways, March 2025. Screen visuals by Minnie Park. Photograph by Mike Tarr.</p>
         <a class="media-download" href="materials/minnie-park-melbourne-runway.jpg" download="01_Minnie_Park_Melbourne_Runway_Photo_Mike_Tarr.jpg" aria-label="Download the runway photograph by Mike Tarr"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a>
@@ -350,11 +358,11 @@
   <h3 class="gallery-heading archive-title">Previous works</h3>
   <div class="selected-images">
     <figure>
-      <video controls playsinline preload="metadata" poster="media/art/fringe-naming-poster.jpg" width="720" height="1280" aria-label="Minnie Park demonstrates the rose audiovisual system by touching a suspended flower">
+      <video id="rose-touch-film" tabindex="0" controls playsinline preload="metadata" poster="media/art/fringe-naming-poster.jpg" width="720" height="1280" aria-label="Minnie Park demonstrates the rose audiovisual system by touching a suspended flower">
         <source src="media/art/fringe-naming-8s.mp4" type="video/mp4">
       </video>
       <figcaption><h4>Rose touch demonstration</h4>
-        <p>Minnie Park demonstrates the rose audiovisual system by touching a suspended flower. Its sound and projected image change with her touch. Eight seconds with sound, from <i>The Meta Rose: Shared Resonance</i>, 2026.</p>
+        <p>Previous work, Melbourne Fringe 2026. Minnie Park touches a suspended rose in <i>The Meta Rose: Shared Resonance</i>, changing its sound and projected image. Eight seconds with sound.</p>
         <a class="media-download" href="media/art/fringe-naming-8s.mp4" download aria-label="Download the rose touch demonstration with sound"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a>
       </figcaption>
     </figure>

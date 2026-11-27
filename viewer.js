@@ -1201,23 +1201,17 @@
     for(let y=portY+.24;y<ceiling-.06;y+=.37)
       stroke([[portX-.019,y,portZ],[portX+.021,y-.008,portZ]],'#b3a6a1',.012);
 
-    // An opaque end wall carries an image on its inner face and an outward-facing display.
+    // The opaque end wall receives the base projection. The exterior display is optional.
     // Keep its surfaces in their own draw pass to avoid the painter's algorithm cutting
     // a room-sized plane in front of the smaller fittings when the camera turns.
     const thickness=layout.items.projection.w, innerX=w/2-thickness;
     layer=wall;
-    const externalSkin=layout.items.exterior.w;
-    box(w/2+(externalSkin-thickness)/2,0,0,thickness+externalSkin,h,d,['#685b66','#665863','#4e454d','#4e454d','#ab99a4']);
+    box(w/2-thickness/2,0,0,thickness,h,d,['#685b66','#665863','#4e454d','#4e454d','#ab99a4']);
     layer=insideDisplay;
     const study=window.pavilionProjectionStudy(layout);
     const atWall=(u,v)=>[innerX-.001,v*study.interior.h,(u-.5)*d];
-    // A direct-view display fills the interior face of the opaque end wall.
-    // Its narrow frame and image are present in both lighting conditions.
-    face([atWall(0,0),atWall(1,0),atWall(1,1),atWall(0,1)],'#28232a');
-    const bezelZ=Math.min(.009,.016/d),bezelY=.016/study.interior.h;
-    imagePlane([atWall(bezelZ,1-bezelY),atWall(1-bezelZ,1-bezelY),
-      atWall(1-bezelZ,bezelY),atWall(bezelZ,bezelY)],'visual','#a4789a');
-    insideDisplay[1].emissive=true;
+    // Project onto the matte inner face, up to the edges of the clear interior.
+    imagePlane([atWall(0,1),atWall(1,1),atWall(1,0),atWall(0,0)],'visual','#ac9fa7');
     // Use the active frame on each horizontal surface. The space beyond
     // the smaller ceiling image remains a matte lining; furniture is drawn
     // after the floor so soil beds and the console hide the image below them.
@@ -1286,7 +1280,9 @@
     }
 
     layer=outsideDisplay;
-    const outsideX=w/2+layout.items.exterior.w;
+    const screenDepth=layout.items.exterior.w;
+    box(w/2+screenDepth/2,0,0,screenDepth,h,d,['#403b40','#3b373c','#393539','#393539','#565057']);
+    const outsideX=w/2+screenDepth+.001;
     imagePlane([[outsideX,h,d/2],[outsideX,h,-d/2],[outsideX,0,-d/2],[outsideX,0,d/2]],'visual','#906c88');
 
     layer=glass;
@@ -1322,7 +1318,7 @@
     const model=build(layout);
     const home={angle:-.72,elev:.42};
     let atStation=false, atSpecimen=false, atSoil=false, atMutant=false, atEntrance=false;
-    let projectionMode='day', ceilingMode='screen';
+    let projectionMode='day', ceilingMode='wall-only';
     const textures={}, flowers=[];
     let metalTiles=null;
     for(const [key,src] of Object.entries(imagePaths)) {
@@ -1370,7 +1366,6 @@
       const soil=item.asset==='loam' || item.asset==='mineral';
       const bitmap=soil?earthTexture(item.asset==='mineral'):textures[item.asset];
       ctx.save();ctx.transform(dx,dy,ex,ey,a[0],a[1]);
-      if(item.emissive)ctx.filter='brightness(1.16) contrast(1.06)';
       if(item.crt){
         ctx.beginPath();
         ctx.moveTo(.042,.016);ctx.quadraticCurveTo(.50,-.007,.958,.016);
@@ -1473,7 +1468,7 @@
       const along=b.map((v,i)=>v-a[i]),cross=d.map((v,i)=>v-a[i]);
       const loam=item.asset==='loam'||item.asset==='mineral';
       const texture=loam?earthTexture(item.asset==='mineral'):textures[item.asset];
-      if(item.lightLevel && paintHorizontalLight(item,pts,texture))return;
+      if(item.lightLevel && item.points.every(p=>p[1]===a[1]) && paintHorizontalLight(item,pts,texture))return;
       ctx.save();ctx.fillStyle=item.fill;ctx.beginPath();
       pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill();
       if(!texture){ctx.restore();return;}
@@ -1484,7 +1479,6 @@
         else {dv=source/ratio;v=(1-dv)*.5;}
       }
       const perspective=(u,v)=>point(a.map((p,i)=>p+along[i]*u+cross[i]*v));
-      if(item.emissive)ctx.filter='brightness(1.16) contrast(1.06)';
       const cols=Math.min(24,Math.max(1,Math.ceil(Math.abs(pts[0][2]-pts[1][2])/.25)));
       const rows=Math.min(24,Math.max(1,Math.ceil(Math.abs(pts[0][2]-pts[3][2])/.25)));
       ctx.globalAlpha=item.lightLevel||1;
@@ -1658,25 +1652,26 @@
       grad.addColorStop(0,'rgba(54,56,46,.18)');grad.addColorStop(.66,'rgba(60,60,52,.09)');grad.addColorStop(1,'rgba(60,60,52,0)');
       ctx.fillStyle=grad;ctx.fillRect(-1,-1,2,2);ctx.restore();
       }
+      const scheme=window.pavilionScreenSchemes[ceilingMode];
       if(!atSoil && !atMutant){
         if(!atEntrance)paintSorted(model.floor);
         const dark=projectionMode==='dark';
         paint(dark?{...model.matteFloor,fill:'#514b50'}:model.matteFloor);
-        if(dark && ceilingMode!=='wall-only')model.floorLight.forEach(paint);
+        if(dark && scheme.floor)model.floorLight.forEach(paint);
         // Roof cutaway from above; the lining can be seen from the threshold.
         if(atEntrance){
           paint(dark?{...model.matteCeiling,fill:'#524e51'}:model.matteCeiling);
-          if(ceilingMode==='screen'){
+          if(scheme.ceiling==='screen'){
             paintSorted(model.screenShell); model.overheadScreen.forEach(paint);
-          }else if(dark && ceilingMode==='projection')model.ceilingLight.forEach(paint);
+          }else if(dark && scheme.ceiling==='projection')model.ceilingLight.forEach(paint);
         }
       }
       // The close view sits in the aisle, in front of the workstation. Geometry
       // behind the visitor (e.g. the opposing rose bed in B) is outside this view.
       const visitorDistance=Math.max(.85,desk.d*.8+.5);
       let visibleParts=model.parts.filter(part=>!part.projector ||
-        (ceilingMode!=='wall-only' && (part.projector==='floor' || ceilingMode==='projection')));
-      if(!atEntrance && ceilingMode==='screen')visibleParts=visibleParts.concat(model.screenShell);
+        (part.projector==='floor' ? scheme.floor : scheme.ceiling==='projection'));
+      if(!atEntrance && scheme.ceiling==='screen')visibleParts=visibleParts.concat(model.screenShell);
       if(atStation) {
         visibleParts=visibleParts.filter(part=>part.points.some(([x,,z])=>(x-dx)*sx+(z-dz)*sz<=visitorDistance));
       } else if(atSpecimen) {
@@ -1719,12 +1714,15 @@
       if(atSpecimen) visibleParts=visibleParts.filter(part=>!part.fixture && part.kind!=='tag' && part.kind!=='rose');
       if(sx<=0) {
         paintSorted(model.wall);
-        model.insideDisplay.forEach(paint);
+        model.insideDisplay.forEach(part=>paint({...part,lightLevel:projectionMode==='day'?.76:.98}));
         paintSorted(visibleParts);paintStreetFace(visibleParts);
       } else {
         paintSorted(visibleParts);paintStreetFace(visibleParts);
         paintSorted(model.wall);
-        paintSorted(model.outsideDisplay);
+        if(scheme.exterior){
+          paintSorted(model.outsideDisplay.slice(0,-1));
+          paint(model.outsideDisplay[model.outsideDisplay.length-1]);
+        }
       }
       if(atSpecimen){paintSorted(detailBlooms);paintSorted(readableTags);}
     }
@@ -1773,7 +1771,7 @@
       elev=.175;mag=1;invalidate();
     }
     function setCeilingMode(mode) {
-      if(!['screen','projection','wall-only'].includes(mode))return;
+      if(!Object.hasOwn(window.pavilionScreenSchemes,mode))return;
       if(ceilingMode!==mode){ceilingMode=mode;invalidate();}
     }
     function setProjectionMode(mode) {
@@ -1819,7 +1817,7 @@
 (function () {
   'use strict';
   const names = {shell:'Glass box', roses:'Pink roses', mutant:'Rose Mutant', desktop:'Standing console',
-    projection:'Interior wall screen', capture:'QR station', speaker:'Speaker', exterior:'Exterior display'};
+    projection:'Indoor end-wall projection', capture:'QR station', speaker:'Speaker', exterior:'Optional street-facing display'};
   const symbols = {roses:'R',mutant:'M',desktop:'D',projection:'',capture:'Q',speaker:'S',exterior:'E'};
   const artistPlans = JSON.parse(document.getElementById('artist-layouts').textContent);
   const bound = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -1864,10 +1862,10 @@
   }
   const details = [
     {title:'Fresh rose specimens', camera:'specimen', caption:'Touching a numbered pink rose changes the sound and the projected image. The flowers sit in two vertical tiers, each with its own wire leading to the ceiling.'},
-    {title:'Rose Mutant', camera:'mutant', caption:'Curled tendrils rise from the bud and twisted roots reach into dry mineral soil. The metal rose and its separately wired, blunted thorn each produce a different sound and image. Touching both layers the responses.'},
+    {title:'Metal Rose Mutants', camera:'mutant', caption:'One of the two touchable metal sculptures, installed on opposite sides of the aisle. Curled tendrils rise from the bud and twisted roots reach into dry mineral soil. The metal rose and its separately wired, blunted thorn each produce a different sound and image. Touching both layers the responses.'},
     {title:'Soil at the glass', camera:'soil', caption:'Fine roots intertwine with cables and circuit boards on the fresh rose side. A clear divider meets the cracked earth and swollen roots of the mutant bed.'},
     {title:'Standing console', camera:'station', caption:'At the main screen, visitors find their rose by its specimen number and can write about the encounter. When they choose to capture the projection, the small CRT above shows the still, its specimen number and a QR code for download.'},
-    {title:'Screens and projection', camera:'street', caption:'The interior and street-facing screens share the solid end wall.'}
+    {title:'End-wall projection and options', camera:'street', caption:'The base installation projects onto the indoor end wall. The options below depend on site conditions and equipment support.'}
   ];
   function detailAnchors(layout) {
     const {shell,items}=layout, rose=items.roses, metal=items.mutant;
@@ -1884,7 +1882,7 @@
       local(metal,root.u,root.v,metal.h*.84),
       seam ? [seam.x,.30,seam.z+(seam.z>shell.d/2?1:-1)*seam.d/2] : [rose.x,.30,rose.z],
       local(items.desktop,.5,.65,items.desktop.h*1.45/2.02),
-      [items.exterior.x,items.exterior.h*.63,items.exterior.z]
+      [items.projection.x-items.projection.w/2,items.projection.h*.63,items.projection.z]
     ];
   }
   window.pavilionDetailAnchors=detailAnchors;
@@ -1937,7 +1935,7 @@
     const plan = one('[data-pv-stage="plan"]'), orbit = one('[data-pv-stage="orbit"]');
     let model = null;
     const specimenCount=one('[data-pv-count]');
-    let lighting='day', ceiling='screen', screenAngle='inside';
+    let lighting='day', ceiling='wall-only', screenAngle='inside';
     const dividerLayer=document.createElement('div');
     dividerLayer.className='pv-soil-seams';
     dividerLayer.setAttribute('aria-hidden','true');
@@ -2023,7 +2021,7 @@
       one('[data-pv-archive-closeup]').hidden=spec.camera!=='station';
       screenStudy.hidden=spec.camera!=='street';
       if (!screenStudy.hidden) {
-        screenAngle='inside';
+        screenAngle=ceiling==='exterior'?'street':'inside';
         const viewSelect=screenStudy.querySelector('[data-screen-view]');
         if (viewSelect) viewSelect.value=screenAngle;
       }
@@ -2112,9 +2110,11 @@
       if (specimenCount) {
         const total=Object.entries(layout.items).filter(([id])=>id.split('-')[0]==='roses')
           .reduce((sum,[id,item])=>sum+roseSpecimens(id,item.w).length,0);
-        const message=total+' fresh roses · '+(total/2)+' positions, two vertical tiers';
+        const sculptures=Object.keys(layout.items).filter(id=>id.split('-')[0]==='mutant').length;
+        const message=total+' fresh roses in two tiers · '+sculptures+' metal Rose Mutants';
         if (specimenCount.textContent!==message) specimenCount.textContent=message;
       }
+      footprints.exterior.hidden=ceiling!=='exterior';
       if (plan.hidden || workspace.clientWidth < 12) return;
       const room = layout.shell;
       const pixels = Math.min((workspace.clientWidth-30)/(room.w+1.30),(workspace.clientHeight-30)/(room.d+1.30));
@@ -2126,7 +2126,7 @@
       const turn=toRad(layout.items.desktop.angle);
       const study=window.pavilionProjectionStudy(layout);
       const floorImage=study.units.find(unit=>unit.surface==='floor');
-      if (lighting==='dark' && ceiling!=='wall-only' && floorImage?.corners.length) {
+      if (lighting==='dark' && window.pavilionScreenSchemes[ceiling].floor && floorImage?.corners.length) {
         const corners=floorImage.corners;
         const x=Math.min(...corners.map(p=>p[0])), z=Math.min(...corners.map(p=>p[2]));
         const w=Math.max(...corners.map(p=>p[0]))-x, d=Math.max(...corners.map(p=>p[2]))-z;
@@ -2218,7 +2218,7 @@
       } else {drawPlan();}
     }
     function setModes(light,ceilingMode) {
-      if (!['day','dark'].includes(light) || !['screen','projection','wall-only'].includes(ceilingMode)) return;
+      if (!['day','dark'].includes(light) || !Object.hasOwn(window.pavilionScreenSchemes,ceilingMode)) return;
       if (light===lighting && ceilingMode===ceiling) return;
       lighting=light; ceiling=ceilingMode;
       root.dataset.pvLightingMode=lighting; root.dataset.pvCeilingMode=ceiling;

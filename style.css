@@ -18,7 +18,7 @@ a:hover,summary:hover {text-decoration:underline}
 .skip {position:absolute;top:-10rem;left:1rem}.skip:focus {top:.5rem;background:var(--paper);z-index:10}
 .mast,.chapter-inner,main,.footer-inner {width:min(calc(100% - 2 * var(--page-pad)),var(--editorial-width));margin-inline:auto}
 .mast {text-align:center;padding:clamp(2rem,4.6vw,4.75rem) 0 1.25rem}
-.mast h1 {font:600 clamp(44px,6.1vw,82px)/.96 Arial,Helvetica,sans-serif;letter-spacing:-.065em;color:var(--pink)}
+.mast h1 {font:600 clamp(36px,4.8vw,64px)/.96 Arial,Helvetica,sans-serif;letter-spacing:-.065em;color:var(--pink)}
 .mast h1 a {display:inline-block;text-decoration:none}
 .mast h1 span {display:block}
 .mast h1 .festival-name {margin-top:.38em;font-size:.53em;letter-spacing:-.045em}

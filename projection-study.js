@@ -4,6 +4,15 @@
 (function () {
   'use strict';
 
+  // The optional interior surfaces and exterior display use separate equipment.
+  window.pavilionScreenSchemes = Object.freeze({
+    'wall-only': {},
+    exterior: { exterior: true },
+    floor: { floor: true },
+    projection: { floor: true, ceiling: 'projection' },
+    screen: { floor: true, ceiling: 'screen' }
+  });
+
   const outer = { w: 6.058, d: 2.438, h: 3.000 };
   const inner = { w: 5.808, d: 2.188, h: 2.620 };
   const midX = inner.w / 2;
@@ -64,22 +73,34 @@
       const afterDark = light.value === 'dark';
       const scheme = arrangement.value;
       if (view.value === 'street') {
-        summary.textContent = 'The street-facing screen fills the outside of the solid end wall. Its brightness and content can be set independently of the interior.';
-      } else if (scheme === 'wall-only') {
-        summary.textContent = 'The end-wall screen carries the rose interaction throughout the day and evening.';
+        summary.textContent = scheme === 'exterior'
+          ? 'With venue and equipment support, an optional display could fill the street-facing end wall. Its brightness and content could be set independently.'
+          : 'The solid end wall is unlit on the street side. Through the long glass sides, passers-by can see visitors touch the roses and the indoor projection respond.';
       } else if (scheme === 'screen') {
         summary.textContent = afterDark
-          ? 'The wall and ceiling screens carry the rose image. The same image is projected onto the floor between the beds.'
-          : 'The end-wall screen and the proposed ceiling screen carry the rose image in daylight.';
+          ? 'The indoor wall projection continues. An optional ceiling screen repeats the image overhead while a second projector carries it along the floor.'
+          : 'The wall receives the base projection. An optional ceiling screen repeats the image overhead. Floor projection is reserved for low light.';
+      } else if (scheme === 'projection') {
+        summary.textContent = afterDark
+          ? 'Two additional projectors extend the indoor wall image along the floor and onto a central ceiling panel, subject to available equipment and safe sightlines.'
+          : 'The wall receives the base projection. Floor and ceiling projection are options for low light.';
+      } else if (scheme === 'floor') {
+        summary.textContent = afterDark
+          ? 'With an additional projector, the wall image could extend onto the aisle floor between the rose beds.'
+          : 'The indoor wall carries the image. This option adds a floor projection when ambient light falls.';
       } else {
         summary.textContent = afterDark
-          ? 'The end-wall screen remains lit. Two projectors carry the image along the floor and onto a central ceiling panel.'
-          : 'The end-wall screen carries the image in daylight. The floor and ceiling projections come into view as ambient light falls.';
+          ? 'The indoor end-wall projection carries the touch-responsive image behind the console.'
+          : 'The indoor end-wall projection carries the touch-responsive image behind the console. Its daylight contrast would be tested on site.';
       }
     }
     for (const [control, name] of [[light, 'lighting'], [arrangement, 'ceiling']]) {
       control.addEventListener('change', () => {
         document.dispatchEvent(new CustomEvent('pavilion:'+name, {detail:control.value}));
+        if (control === arrangement) {
+          view.value = arrangement.value === 'exterior' ? 'street' : 'inside';
+          view.dispatchEvent(new Event('change', {bubbles:true}));
+        }
         describe();
       });
     }

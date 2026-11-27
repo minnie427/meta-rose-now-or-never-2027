@@ -18,7 +18,8 @@ function routeToChapter(scroll) {
     'pavilion-projection': 'screens'
   };
   const view = pavilionViews[hash];
-  const detail = view ? document.getElementById('pavilion-3d') : null;
+  const detailId = view ? 'pavilion-3d' : hash === 'rose-touch-film' ? hash : null;
+  const detail = detailId ? document.getElementById(detailId) : null;
   const id = detail?.closest('[data-panel]').id || oldRoutes[hash] || hash;
   const active = panels.find(panel => panel.id === id) || panels[0];
   for (const panel of panels) {
