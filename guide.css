@@ -1,0 +1,45 @@
+:root {
+  color-scheme: dark;
+  background: #000;
+  color: #fff;
+  font: 100%/1.55 Inter, Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --line: rgba(21, 14, 19, .36);
+  --margin: clamp(1.1rem, 4vw, 3.5rem);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; text-align:center; }
+a { color: inherit; text-underline-offset: .18em; }
+button, textarea { font: inherit; color: inherit; }
+a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+header, footer { padding: .9rem var(--margin);  }
+header { display: flex; justify-content:center; align-items: baseline; flex-wrap:wrap; gap: 1rem; }
+.artist-name { font-size: 1.35rem; font-weight: 720; letter-spacing: -.055em; text-decoration: none; }
+main, footer { width: min(100%, 54rem); margin: 0 auto; }
+main { padding: 0 var(--margin); }
+footer {  margin-bottom: 1rem; }
+.guide-title { padding-block: clamp(2.5rem, 7vw, 5.5rem) 2rem; }
+.work-title { font-size: .95rem; margin: 0 0 .5rem; }
+h1, h2 { font-weight: 620; letter-spacing: -.048em; line-height: 1.05; margin: 0; }
+h1 { font-size: clamp(2.6rem, 5vw, 4rem); }
+.guide-title h1 {color:hsl(326 100% 72%)}
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+[lang="ko"] { word-break: keep-all; overflow-wrap: anywhere; }
+header [lang]+[lang], h1 [lang]+[lang], h2 [lang]+[lang], footer [lang]+[lang] { margin-inline-start: .25em; }
+html[data-active-language] [lang]+[lang] { margin-inline-start: 0; }
+.language { display: flex; justify-content:center; gap: .35rem; margin-top: 1.5rem; }
+.language button, .save-button { border: 1px solid #888; padding: .5rem .95rem; background: transparent; cursor: pointer; min-height: 44px; }
+.language [aria-pressed="true"], .save-button { color: #fff; background-color: #000; }
+.guide-section {  padding-block: clamp(1.65rem, 4vw, 3rem); }
+.guide-section p { max-width: 66ch; margin: .9rem auto 0; }
+.guide-section > [lang]+[lang]:not([hidden]) { margin-top: 1rem; }
+html[data-active-language] .guide-section > [lang]+[lang] { margin-top: 0; }
+.artist-links { display: flex; justify-content:center; gap: 1.35rem; flex-wrap: wrap; }
+label { display: block; font-weight: 600; margin: 1.35rem 0 .5rem; }
+textarea { display: block; border: 1px solid #888; width: 100%; padding: .75rem; background: #161616; border-radius: 0; resize: vertical; text-align:center; }
+.save-button { margin-top: .75rem; }
+#feedback-status:empty { margin: 0; }
+
+header, footer { width:min(85%,56rem); margin-inline:auto; padding-inline:0; }
+.language button {border:0; padding:.3rem .5rem;}
+.language [aria-pressed=true] {color:#fff; text-decoration:underline; background:none;}
